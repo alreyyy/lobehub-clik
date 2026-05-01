@@ -6,6 +6,8 @@ import { type DocumentState } from './slices/document';
 import { initialDocumentState } from './slices/document';
 import { type FileManagerState } from './slices/fileManager';
 import { initialFileManagerState } from './slices/fileManager';
+// [clikhub] additive slice for lakehouse RAG-index status chips.
+import { initialLakehouseIndexState, type LakehouseIndexState } from './slices/lakehouseIndex';
 import { type ResourceState } from './slices/resource/initialState';
 import { initialResourceState } from './slices/resource/initialState';
 
@@ -13,6 +15,7 @@ export type FilesStoreState = ImageFileState &
   DocumentState &
   FileManagerState &
   FileChunkState &
+  LakehouseIndexState &
   ResourceState;
 
 export const initialState: FilesStoreState = {
@@ -20,5 +23,6 @@ export const initialState: FilesStoreState = {
   ...initialDocumentState,
   ...initialFileManagerState,
   ...initialFileChunkState,
+  ...initialLakehouseIndexState,
   ...initialResourceState,
 };

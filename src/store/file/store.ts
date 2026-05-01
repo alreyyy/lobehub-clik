@@ -16,6 +16,9 @@ import type { DocumentAction } from './slices/document';
 import { createDocumentSlice } from './slices/document';
 import type { FileManageAction } from './slices/fileManager';
 import { createFileManageSlice } from './slices/fileManager';
+// [clikhub] lakehouse RAG-index slice
+import type { LakehouseIndexAction } from './slices/lakehouseIndex';
+import { createLakehouseIndexSlice } from './slices/lakehouseIndex';
 import type { ResourceAction } from './slices/resource/action';
 import { ResourceActionImpl } from './slices/resource/action';
 import type { TTSFileAction } from './slices/tts';
@@ -33,6 +36,7 @@ export interface FileStore
     FileManageAction,
     FileChunkAction,
     FileUploadAction,
+    LakehouseIndexAction,
     ResourceAction,
     ResetableStore,
     FilesStoreState {}
@@ -43,6 +47,7 @@ type FileStoreAction = FileAction &
   FileManageAction &
   FileChunkAction &
   FileUploadAction &
+  LakehouseIndexAction &
   ResourceAction &
   ResetableStore;
 
@@ -61,6 +66,8 @@ const createStore: StateCreator<FileStore, [['zustand/devtools', never]]> = (
     createTTSFileSlice(...params),
     createFileChunkSlice(...params),
     createFileUploadSlice(...params),
+    // [clikhub] lakehouse RAG-index slice — additive, off when env unset
+    createLakehouseIndexSlice(...params),
     new ResourceActionImpl(...params),
     new FileStoreResetAction(...params),
   ]),

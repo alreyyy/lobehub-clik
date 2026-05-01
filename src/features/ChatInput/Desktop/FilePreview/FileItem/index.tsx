@@ -65,7 +65,13 @@ const FileItem = memo<FileItemProps>((props) => {
         >
           {file.name}
         </Text>
-        <UploadDetail size={file.size} status={status} tasks={tasks} uploadState={uploadState} />
+        <UploadDetail
+          fileId={id}
+          size={file.size}
+          status={status}
+          tasks={tasks}
+          uploadState={uploadState}
+        />
       </Flexbox>
       <Flexbox className={styles.actions}>
         <ActionIcon

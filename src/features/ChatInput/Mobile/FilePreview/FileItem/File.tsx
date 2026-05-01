@@ -49,7 +49,13 @@ const FileItem = memo<FileItemProps>(({ id, onRemove, file, status, uploadState,
       <FileIcon fileName={file.name} fileType={file.type} />
       <Flexbox style={{ overflow: 'hidden' }}>
         <Text ellipsis>{file.name}</Text>
-        <UploadDetail size={file.size} status={status} tasks={tasks} uploadState={uploadState} />
+        <UploadDetail
+          fileId={id}
+          size={file.size}
+          status={status}
+          tasks={tasks}
+          uploadState={uploadState}
+        />
       </Flexbox>
       <ActionIcon
         glass

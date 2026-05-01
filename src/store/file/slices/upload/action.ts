@@ -58,10 +58,14 @@ export const createFileUploadSlice = (set: Setter, get: () => FileStore, _api?: 
   new FileUploadActionImpl(set, get, _api);
 
 export class FileUploadActionImpl {
+  // [clikhub] retain `get` so we can dispatch the lakehouse trigger via the
+  // separate slice without re-creating any of the underlying state plumbing.
+  readonly #get: () => FileStore;
+
   constructor(set: Setter, get: () => FileStore, _api?: unknown) {
     void _api;
     void set;
-    void get;
+    this.#get = get;
   }
 
   uploadBase64FileWithProgress = async (
@@ -180,6 +184,11 @@ export class FileUploadActionImpl {
           uploadState: { progress: 100, restTime: 0, speed: 0 },
         },
       });
+
+      // [clikhub] Fire-and-forget: hand the file to the lakehouse for parse/
+      // chunk/embed/index. Failure is swallowed inside the slice so chat-
+      // attachment uploads never regress because of a lakehouse outage.
+      void this.#get().triggerLakehouseIndex(file, data.id);
 
       return { ...data, dimensions, filename: file.name };
     } catch (error) {

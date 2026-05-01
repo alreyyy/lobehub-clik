@@ -7,6 +7,10 @@ import FileParsingStatus from '@/components/FileParsingStatus';
 import { type FileParsingTask } from '@/types/asyncTask';
 import { type FileUploadState, type FileUploadStatus } from '@/types/files';
 
+// [clikhub] inline chip showing lakehouse RAG-index status alongside the
+// existing parse/upload chips. Renders nothing when the lakehouse path is
+// unconfigured (no job_id ever lands in the store).
+import LakehouseIndexStatus from './LakehouseIndexStatus';
 import UploadStatus from './UploadStatus';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -19,13 +23,16 @@ const styles = createStaticStyles(({ css }) => ({
 }));
 
 interface UploadDetailProps {
+  // [clikhub] lobe DB file id, surfaced so the lakehouse chip can read state
+  // from the lakehouseIndex slice without prop-drilling through the store.
+  fileId?: string;
   size: number;
   status: FileUploadStatus;
   tasks?: FileParsingTask;
   uploadState?: FileUploadState;
 }
 
-const UploadDetail = memo<UploadDetailProps>(({ uploadState, status, size, tasks }) => {
+const UploadDetail = memo<UploadDetailProps>(({ uploadState, status, size, tasks, fileId }) => {
   const { t } = useTranslation('chat');
 
   return (
@@ -40,6 +47,7 @@ const UploadDetail = memo<UploadDetailProps>(({ uploadState, status, size, tasks
           <FileParsingStatus {...tasks} hideEmbeddingButton className={styles.status} />
         </div>
       )}
+      <LakehouseIndexStatus fileId={fileId} />
     </Flexbox>
   );
 });

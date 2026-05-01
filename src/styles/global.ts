@@ -74,4 +74,24 @@ export default ({ token }: { prefixCls: string; token: Theme }) => css`
   ) {
     opacity: 1;
   }
+
+  /* [clikhub] Lightweight keyframes available globally for inline animations.
+     - spin: used by the LakehouseIndexStatus chip for its in-flight indicator.
+     - clikhub-fade-in: opt-in fade for newly mounted UI (apply via the
+       .clikhub-fade-in class on a wrapper). Respects prefers-reduced-motion
+       so it's a no-op for users who've disabled animations. */
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes clikhub-fade-in {
+    from { opacity: 0; transform: translateY(2px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .clikhub-fade-in {
+    animation: clikhub-fade-in 220ms ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .clikhub-fade-in { animation: none; }
+  }
 `;
